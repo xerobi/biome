@@ -1,0 +1,37 @@
+{
+  "name": "@xerobi/biome",
+  "version": "0.1.0",
+  "description": "Shared Biome configurations and custom lint rules for Xerobi projects.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "biome",
+    "biome-plugin",
+    "biome-config",
+    "xerobi",
+    "lint",
+    "formatter"
+  ],
+  "files": [
+    "biome-manifest.json",
+    "configs",
+    "rules",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "biome": "./biome-manifest.json"
+  },
+  "peerDependencies": {
+    "@biomejs/biome": ">=2.6.0 <3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@biomejs/runtime": "^2.6.12"
+  },
+  "scripts": {
+    "check": "biome check .",
+    "lint:plugins": "biome lint --only=plugin .",
+    "inspect:plugins": "biome inspect plugins"
+  }
+}
