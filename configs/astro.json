@@ -1,4 +1,19 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
-  "extends": ["@xerobi/biome/configs/recommended"]
+  "overrides": [
+    {
+      "includes": ["**/*.astro"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedImports": "off",
+            "noUnusedVariables": "off"
+          },
+          "style": {
+            "useImportType": "off"
+          }
+        }
+      }
+    }
+  ]
 }

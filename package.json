@@ -1,6 +1,6 @@
 {
   "name": "@xerobi/biome",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shared Biome configurations and custom lint rules for Xerobi projects.",
   "license": "MIT",
   "type": "module",
@@ -16,22 +16,44 @@
     "biome-manifest.json",
     "configs",
     "rules",
+    "tsconfig",
+    "docs",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "exports": {
-    "biome": "./biome-manifest.json"
+    ".": {
+      "biome": "./biome-manifest.json"
+    },
+    "./tsconfig/*": "./tsconfig/*"
   },
   "peerDependencies": {
-    "@biomejs/biome": ">=2.6.0 <3"
+    "@biomejs/biome": ">=2.6.12 <3"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.12",
-    "@biomejs/runtime": "^2.6.12"
+    "@biomejs/biome": "2.6.12",
+    "@biomejs/runtime": "2.6.12",
+    "@types/bun": "1.5.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.1.2"
   },
   "scripts": {
     "check": "biome check .",
+    "fix": "biome check --write .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "bun test",
+    "validate": "bun scripts/validate.ts",
     "lint:plugins": "biome lint --only=plugin .",
-    "inspect:plugins": "biome inspect plugins"
-  }
+    "inspect:plugins": "biome inspect plugins",
+    "verify": "bun run check && bun run typecheck && bun run validate && bun run test",
+    "prepublishOnly": "bun run verify"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "bun@1.5.0"
 }

@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig/react.json",
+  "compilerOptions": {
+    "types": ["bun"],
+    "paths": {
+      "@/*": ["./examples/react-app/src/*"]
+    }
+  },
+  "include": ["scripts", "tests", "rules", "examples"]
+}

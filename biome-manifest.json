@@ -2,36 +2,50 @@
   "$schema": "./node_modules/@biomejs/biome/manifest_schema.json",
   "version": 1,
   "configs": [
-    { "base": "./configs/base.json" },
-    { "recommended": "./configs/recommended.json" },
-    { "strict": "./configs/strict.json" },
-    { "react": "./configs/react.json" },
-    { "astro": "./configs/astro.json" },
-    { "server": "./configs/server.json" }
+    {
+      "base": "./configs/base.json"
+    },
+    {
+      "recommended": "./configs/recommended.json"
+    },
+    {
+      "strict": "./configs/strict.json"
+    },
+    {
+      "typescript": "./configs/typescript.json"
+    },
+    {
+      "react": "./configs/react.json"
+    },
+    {
+      "astro": "./configs/astro.json"
+    },
+    {
+      "server": "./configs/server.json"
+    },
+    {
+      "architecture": "./configs/architecture.json"
+    }
   ],
   "plugins": {
     "rules": [
-      { "noConsoleLog": "./rules/security/no-console-log.grit" },
-      { "noDebugger": "./rules/javascript/no-debugger.grit" },
-      { "noEval": "./rules/security/no-eval.grit" },
-      { "noObjectAssign": "./rules/javascript/no-object-assign.ts" }
+      {
+        "noConsoleLog": "./rules/security/no-console-log.grit"
+      },
+      {
+        "noDebugger": "./rules/javascript/no-debugger.grit"
+      },
+      {
+        "noEval": "./rules/security/no-eval.grit"
+      },
+      {
+        "noObjectAssign": "./rules/javascript/no-object-assign.ts"
+      }
     ],
     "presets": {
-      "recommended": [
-        "noConsoleLog",
-        "noDebugger",
-        "noObjectAssign"
-      ],
-      "strict": [
-        "noConsoleLog",
-        "noDebugger",
-        "noEval",
-        "noObjectAssign"
-      ],
-      "security": [
-        "noConsoleLog",
-        "noEval"
-      ]
+      "recommended": ["noConsoleLog", "noObjectAssign"],
+      "strict": ["noConsoleLog", "noObjectAssign"],
+      "security": ["noConsoleLog", "noEval"]
     }
   }
 }

@@ -1,5 +1,14 @@
+# Dependencies
 node_modules/
+
+# Output
 dist/
 coverage/
+*.tsbuildinfo
+*.tgz
+
+# Local
+.env
+.env.*
 *.log
 .DS_Store

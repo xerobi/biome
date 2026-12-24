@@ -1,11 +1,31 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
-  "extends": ["@xerobi/biome/configs/recommended"],
   "linter": {
+    "domains": {
+      "react": "recommended"
+    },
     "rules": {
-      "recommended": true,
       "a11y": {
-        "recommended": true
+        "preset": "recommended"
+      },
+      "correctness": {
+        "useExhaustiveDependencies": "error",
+        "useHookAtTopLevel": "error",
+        "noNestedComponentDefinitions": "error",
+        "useJsxKeyInIterable": "error"
+      },
+      "style": {
+        "useReactFunctionComponents": "error",
+        "useFragmentSyntax": "error",
+        "useSelfClosingElements": "warn",
+        "useComponentExportOnlyModules": "warn"
+      },
+      "suspicious": {
+        "noArrayIndexKey": "error",
+        "noLeakedRender": "error"
+      },
+      "security": {
+        "noDangerouslySetInnerHtml": "error"
       }
     }
   }

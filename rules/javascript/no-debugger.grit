@@ -1,7 +1,7 @@
+// ---------------------------------------------
+// noDebugger
+// ---------------------------------------------
+
 `debugger` as $statement where {
-  register_diagnostic(
-    span = $statement,
-    message = "Unexpected debugger statement. Remove it before committing.",
-    severity = "error"
-  )
+  register_diagnostic(span=$statement, message="Unexpected debugger statement. Remove it before committing.", severity="error")
 }

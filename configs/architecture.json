@@ -1,0 +1,138 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+  "linter": {
+    "domains": {
+      "project": "recommended"
+    },
+    "rules": {
+      "suspicious": {
+        "noImportCycles": "error"
+      },
+      "correctness": {
+        "noPrivateImports": "error",
+        "noUndeclaredDependencies": "error"
+      },
+      "performance": {
+        "noBarrelFile": "warn",
+        "noReExportAll": "warn"
+      },
+      "style": {
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": {
+            "filenameCases": ["kebab-case", "PascalCase", "camelCase"]
+          }
+        }
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**/src/domain/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/application",
+                      "@/application/**",
+                      "**/../application",
+                      "**/../application/**",
+                      "@/infrastructure",
+                      "@/infrastructure/**",
+                      "**/../infrastructure",
+                      "**/../infrastructure/**",
+                      "@/ui",
+                      "@/ui/**",
+                      "**/../ui",
+                      "**/../ui/**"
+                    ],
+                    "message": "domain is the core layer: it must not depend on outer layers."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/src/application/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/infrastructure",
+                      "@/infrastructure/**",
+                      "**/../infrastructure",
+                      "**/../infrastructure/**",
+                      "@/ui",
+                      "@/ui/**",
+                      "**/../ui",
+                      "**/../ui/**"
+                    ],
+                    "message": "application may depend only on domain. Inject infrastructure through a port."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/src/infrastructure/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/ui", "@/ui/**", "**/../ui", "**/../ui/**"],
+                    "message": "infrastructure must not depend on ui."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/src/ui/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/infrastructure",
+                      "@/infrastructure/**",
+                      "**/../infrastructure",
+                      "**/../infrastructure/**"
+                    ],
+                    "message": "ui must go through application, not infrastructure."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "extends": "@xerobi/biome/tsconfig/react.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src"]
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+  "extends": [
+    "@xerobi/biome/configs/strict",
+    "@xerobi/biome/configs/typescript",
+    "@xerobi/biome/configs/react",
+    "@xerobi/biome/configs/architecture"
+  ],
+  "plugins": ["@xerobi/biome/presets/strict"]
+}

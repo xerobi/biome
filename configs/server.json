@@ -1,4 +1,29 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
-  "extends": ["@xerobi/biome/configs/strict"]
+  "extends": ["@xerobi/biome/configs/strict"],
+  "linter": {
+    "rules": {
+      "style": {
+        "noProcessEnv": "error"
+      },
+      "performance": {
+        "noAwaitInLoops": "warn"
+      },
+      "security": {
+        "noSecrets": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**/config/**", "**/env.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noProcessEnv": "off"
+          }
+        }
+      }
+    }
+  ]
 }
