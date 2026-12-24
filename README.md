@@ -141,12 +141,29 @@ console.log('debug')
 
 Check the exact plugin rule name in diagnostics before suppressing.
 
-## Publishing
 
-This package uses Biome's package manifest format (`biome-manifest.json`).
-Biome 2.6.12+ resolves package configurations and plugin rules from installed packages.
+## Releasing
 
-`npm publish` runs `bun run verify` first through `prepublishOnly`.
+1. Bump the version (choose one):
+   ```sh
+   npm version patch   # or minor / major
+   ```
+   or manually update `version` in `package.json`.
+
+2. Push the commit **and** the tag:
+   ```sh
+   git push --follow-tags
+   ```
+
+3. Create the GitHub Release:
+   ```sh
+   gh release create v0.3.0 --generate-notes
+   ```
+   (replace `v0.3.0` with the actual version)
+
+4. The `Publish` workflow will then publish the package to both:
+   - **npm** using trusted publishing (OIDC) with provenance
+   - **GitHub Packages** using the GitHub Packages registry
 
 ## License
 

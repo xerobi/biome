@@ -1,8 +1,12 @@
 {
   "name": "@xerobi/biome",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "description": "Shared Biome configurations and custom lint rules for Xerobi projects.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xerobi/xerobi-biome.git"
+  },
   "type": "module",
   "keywords": [
     "biome",
