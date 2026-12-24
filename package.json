@@ -16,6 +16,7 @@
     "biome-manifest.json",
     "configs",
     "rules",
+    "scripts/init.mjs",
     "tsconfig",
     "docs",
     "README.md",
@@ -50,10 +51,14 @@
     "lint:plugins": "biome lint --only=plugin .",
     "inspect:plugins": "biome inspect plugins",
     "verify": "bun run check && bun run typecheck && bun run validate && bun run test",
-    "prepublishOnly": "bun run verify"
+    "prepublishOnly": "bun run verify",
+    "postinstall": "node scripts/init.mjs"
   },
   "engines": {
     "node": ">=22"
   },
-  "packageManager": "bun@1.5.0"
+  "packageManager": "bun@1.5.0",
+  "bin": {
+    "xerobi-biome": "./scripts/init.mjs"
+  }
 }

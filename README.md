@@ -56,6 +56,21 @@ bun add -D @biomejs/biome @xerobi/biome
 
 Use a Biome version that satisfies the package peer dependency (`>=2.6.12`).
 
+To have it run on install, they need to allow it first, by putting this in their package.json:
+
+```json
+"trustedDependencies": ["@xerobi/biome"]
+```
+
+Set up `biome.json` and the `check`, `fix` and `lint:plugins` scripts:
+
+```sh
+bunx xerobi-biome
+```
+
+Existing scripts and settings are kept. To run this on install, add
+`"trustedDependencies": ["@xerobi/biome"]` to your `package.json` before installing.
+
 ## Configure
 
 Create or update `biome.json`:
