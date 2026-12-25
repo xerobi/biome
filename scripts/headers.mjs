@@ -37,6 +37,24 @@ const ignored =
 // Header
 // ---------------------------------------------
 
+/** Runs Git and returns its trimmed output, or '' when the command fails. */
+function git(...args) {
+  try {
+    return execFileSync('git', args, {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim()
+  } catch {
+    return ''
+  }
+}
+
+/** The author of the file's first commit, or the current Git user for an uncommitted file. */
+function authorOf(file) {
+  const history = git('log', '--follow', '--format=%aN', '--', file)
+  return history.split('\n').at(-1) || git('config', 'user.name')
+}
+
 /** Adds the SPDX line only when package.json declares an open license. */
 function headerRows() {
   const rows = [`Copyright (c) ${new Date().getFullYear()} Xerobi Labs (https://xerobi.com)`]
@@ -90,7 +108,9 @@ for (const file of files) {
     continue
   }
 
-  const next = withHeader(readFileSync(file, 'utf8'), format, rows)
+  const author = authorOf(file)
+  const fileRows = author ? [...rows, `Author: ${author}`] : rows
+  const next = withHeader(readFileSync(file, 'utf8'), format, fileRows)
   if (next === undefined) {
     continue
   }
