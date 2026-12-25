@@ -10,7 +10,7 @@
   "homepage": "https://xerobi.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/xerobi/xerobi-biome.git"
+    "url": "git+https://github.com/xerobi/biome.git"
   },
   "type": "module",
   "keywords": [
