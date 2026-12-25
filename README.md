@@ -1,6 +1,6 @@
 # @xerobi/biome
 
-Shared Biome configurations and custom lint rules for Xerobi projects.
+Shared Biome configurations and custom lint rules by [Xerobi Labs](https://xerobi.com).
 
 > **Compatibility:** Biome `>=2.6.12`. JavaScript plugins are currently in Biome's
 > Developer Preview and may change in patch releases. Pin Biome versions in CI
@@ -47,6 +47,7 @@ Individual rules can be enabled with:
 - `@xerobi/biome/noDebugger`
 - `@xerobi/biome/noEval`
 - `@xerobi/biome/noObjectAssign`
+- `@xerobi/biome/useImportDivider` (adds a divider comment after imports; not part of any preset)
 
 ## Install
 
@@ -55,12 +56,6 @@ bun add -D @biomejs/biome @xerobi/biome
 ```
 
 Use a Biome version that satisfies the package peer dependency (`>=2.6.12`).
-
-To have it run on install, they need to allow it first, by putting this in their package.json:
-
-```json
-"trustedDependencies": ["@xerobi/biome"]
-```
 
 Set up `biome.json` and the `check`, `fix` and `lint:plugins` scripts:
 
@@ -102,6 +97,15 @@ The configuration and plugin preset are separate on purpose:
 
 - `extends` loads formatter, built-in lint, and assist settings.
 - `plugins` enables Xerobi's custom plugin rules.
+
+## Copyright headers
+
+```sh
+bunx xerobi-headers --check  # list files without a header
+bunx xerobi-headers          # add the missing headers
+```
+
+Run it from the root of a Git repository. JSON, Markdown, HTML and binary files are never changed.
 
 ## Run
 
@@ -170,5 +174,7 @@ Check the exact plugin rule name in diagnostics before suppressing.
    - **GitHub Packages** using the GitHub Packages registry
 
 ## License
+
+Built by [Xerobi Labs](https://xerobi.com).
 
 MIT

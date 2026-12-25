@@ -31,7 +31,11 @@
         "noNestedTernary": "error",
         "useBlockStatements": "error",
         "useThrowNewError": "error",
-        "useNodejsImportProtocol": "error"
+        "useNodejsImportProtocol": "error",
+        "useDefaultSwitchClause": "error",
+        "noNegationElse": "error",
+        "useExplicitLengthCheck": "error",
+        "useNamingConvention": "warn"
       },
       "suspicious": {
         "noExplicitAny": "error",

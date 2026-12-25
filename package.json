@@ -1,11 +1,16 @@
 {
   "name": "@xerobi/biome",
-  "version": "0.2.5",
-  "description": "Shared Biome configurations and custom lint rules for Xerobi projects.",
+  "version": "0.2.0",
+  "description": "Shared Biome configurations and custom lint rules by Xerobi Labs.",
   "license": "MIT",
+  "author": {
+    "name": "Xerobi Labs",
+    "url": "https://xerobi.com"
+  },
+  "homepage": "https://xerobi.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/xerobi/biome.git"
+    "url": "git+https://github.com/xerobi/xerobi-biome.git"
   },
   "type": "module",
   "keywords": [
@@ -21,6 +26,7 @@
     "configs",
     "rules",
     "scripts/init.mjs",
+    "scripts/headers.mjs",
     "tsconfig",
     "docs",
     "README.md",
@@ -63,6 +69,7 @@
   },
   "packageManager": "bun@1.5.0",
   "bin": {
-    "xerobi-biome": "./scripts/init.mjs"
+    "xerobi-biome": "./scripts/init.mjs",
+    "xerobi-headers": "./scripts/headers.mjs"
   }
 }

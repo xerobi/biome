@@ -11,7 +11,10 @@
         "useImportType": "warn",
         "useExportType": "warn",
         "useNodejsImportProtocol": "warn",
-        "useConst": "error"
+        "useConst": "error",
+        "noUselessElse": "warn",
+        "useCollapsedElseIf": "warn",
+        "useShorthandAssign": "warn"
       },
       "suspicious": {
         "noDebugger": "error",

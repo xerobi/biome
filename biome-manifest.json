@@ -40,6 +40,9 @@
       },
       {
         "noObjectAssign": "./rules/javascript/no-object-assign.ts"
+      },
+      {
+        "useImportDivider": "./rules/style/use-import-divider.ts"
       }
     ],
     "presets": {
