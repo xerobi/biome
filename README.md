@@ -169,6 +169,8 @@ Check the exact plugin rule name in diagnostics before suppressing.
 
    (replace `v0.3.0` with the actual version)
 
+   npm version patch && git push --follow-tags && gh release create "v$(node -p "require('./package.json').version")" --generate-notes
+
 4. The `Publish` workflow will then publish the package to both:
    - **npm** using trusted publishing (OIDC) with provenance
    - **GitHub Packages** using the GitHub Packages registry
